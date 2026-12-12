@@ -17,7 +17,7 @@ on the live site.
 # Prereqs: Hugo ≥ 0.155 (extended) and Node only for ad-hoc smoke tests.
 hugo server                       # live preview at http://localhost:1313
 hugo --minify                     # build → ./public/
-./deploy.sh                       # rsync ./public/ to the VPS
+./deploy.sh                       # retired: prints a notice and exits
 ```
 
 ---
@@ -40,7 +40,7 @@ hugo --minify                     # build → ./public/
 │   ├── blog/                      # PaperMod blog posts (Markdown)
 │   └── projects/                  # each project gets its own .md + showcase
 ├── data/                          # Hugo data files (e.g. projects.json)
-├── deploy.sh                      # one-command deploy
+├── deploy.sh                      # retired deploy (prints a notice)
 ├── hugo.toml                      # site config
 ├── i18n/                          # i18n bundles
 ├── layouts/
@@ -104,23 +104,14 @@ hugo --minify
 Output goes to `./public/`. The build is fully static — no
 server-side rendering, no API routes.
 
-### Deploy
+### Deploy (retired)
 
-```bash
-./deploy.sh
-```
-
-The script:
-
-1. Runs `hugo --minify`
-2. Prints `public/` size + file count
-3. Asks for confirmation
-4. `rsync -avz --delete public/ fahimimam@<vps>:/var/www/portfolio/`
-5. Reloads Nginx on the VPS
-
-Rollback: keep the last good `public/` on disk; rerun `deploy.sh`
-after `rsync`-ing it back, or just `git checkout` the last working
-commit and rebuild. No CI to bypass.
+Retired on 2026-12-12: the root domain serves
+[modern-portfolio](https://github.com/fahimimam/modern-portfolio), and this
+site's last build is frozen at https://legacy.fahimimam.pro.bd
+(`/var/www/portfolio`). `./deploy.sh` refuses to run. For a deliberate
+rebuild of the archive: `hugo --minify --baseURL https://legacy.fahimimam.pro.bd/`,
+then copy `public/` to `/var/www/portfolio` by hand.
 
 ---
 
