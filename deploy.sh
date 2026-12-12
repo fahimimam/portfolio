@@ -1,36 +1,19 @@
 #!/bin/bash
-set -e
+# Retired 2026-12-12. This Hugo site no longer runs fahimimam.pro.bd: the root
+# domain serves the new portfolio (github.com/fahimimam/modern-portfolio,
+# deployed with its own deploy/deploy.sh). The last build of this site stays
+# on the VPS in /var/www/portfolio as a frozen archive, served at
+# https://legacy.fahimimam.pro.bd (noindex).
+#
+# The old script rsynced public/ over that archive. It is kept below, commented
+# out, in case the archive ever needs a deliberate rebuild: build with
+#   hugo --minify --baseURL https://legacy.fahimimam.pro.bd/
+# and copy public/ to /var/www/portfolio by hand.
+echo "deploy.sh is retired: this site is archived at https://legacy.fahimimam.pro.bd." >&2
+echo "The live site deploys from github.com/fahimimam/modern-portfolio." >&2
+exit 1
 
-# Configuration - CHANGE THESE!
-VPS_USER="fahimimam"         # Your VPS username
-VPS_HOST="103.42.5.178"           # Your VPS IP
-VPS_PATH="/var/www/portfolio"     # Deployment path
-
-echo "🔨 Building Hugo site..."
-hugo --minify
-
-echo ""
-echo "📊 Build stats:"
-du -sh public/
-echo "Files: $(find public -type f | wc -l)"
-echo ""
-
-read -p "Deploy to VPS? (y/n) " -n 1 -r
-echo
-if [[ $REPLY =~ ^[Yy]$ ]]
-then
-    echo "🚀 Deploying to VPS..."
-
-    rsync -avz --delete \
-        --exclude='.DS_Store' \
-        --exclude='.git' \
-        --progress \
-        public/ $VPS_USER@$VPS_HOST:$VPS_PATH/
-
-    echo ""
-    echo "✅ Deployment complete!"
-    echo "🌐 Visit: http://$VPS_HOST"
-    echo "🌐 Or: http://fahimimam.pro.bd (once DNS propagates)"
-else
-    echo "❌ Deployment cancelled"
-fi
+# --- the old deploy, for reference ---
+# hugo --minify
+# rsync -avz --delete --exclude='.DS_Store' --exclude='.git' \
+#     public/ fahimimam@103.42.5.178:/var/www/portfolio/

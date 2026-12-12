@@ -60,7 +60,7 @@ you on that domain.
 - **Vanilla CSS + ES5 JS** — no bundler, no framework, no build
   pipeline. Every script ships as-is and is `defer`'d except a
   single inline FOUC-boot script in the document `<head>`.
-- **Rsync + Nginx** — `./deploy.sh` pushes `./public/` to a VPS.
+- **Rsync + Nginx** — `./deploy.sh` pushed `./public/` to a VPS (retired 2026-12-12, see Deploy).
 
 No server-side rendering, no API routes, no JavaScript framework. The
 whole site is plain HTML, CSS, and JS.
@@ -92,7 +92,7 @@ whole site is plain HTML, CSS, and JS.
 │       └── theme-dashboard.js # Floating theme + rain panel
 ├── themes/PaperMod/           # Upstream theme — DO NOT edit
 ├── hugo.toml                  # Site config
-└── deploy.sh                  # one-command deploy
+└── deploy.sh                  # retired deploy (prints a notice)
 ```
 
 ---
@@ -121,23 +121,14 @@ The build is fully static. Drop `./public/` behind any web server.
 
 ---
 
-## Deploy
+## Deploy (retired)
 
-```bash
-./deploy.sh
-```
-
-The script:
-
-1. Runs `hugo --minify`
-2. Prints `public/` size + file count
-3. Asks for confirmation
-4. `rsync -avz --delete public/ fahimimam@<vps>:/var/www/portfolio/`
-5. Reloads Nginx on the VPS
-
-**Rollback:** keep the last good `public/` on disk; rerun `deploy.sh`
-after `rsync`-ing it back, or `git checkout` the last working commit
-and rebuild. No CI to bypass.
+Retired on 2026-12-12. fahimimam.pro.bd now serves the new portfolio
+([modern-portfolio](https://github.com/fahimimam/modern-portfolio)). The
+last build of this site is kept as a frozen archive at
+https://legacy.fahimimam.pro.bd (`/var/www/portfolio` on the VPS, noindex).
+`./deploy.sh` now only prints this and exits; the old steps are in its
+comments.
 
 ---
 
